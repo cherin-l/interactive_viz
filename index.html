@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Listening Spiral</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>My* Listening Spiral</h1>
+    <p>Each ring is a week (oldest in the center). Each slice is an hour of the day, with midnight at the top, going clockwise.</p>
+    <p><small>*Joshua Cook's Spotify data from a <a href="https://github.com/jhrcook/spotify-data-analysis/tree/master/data" 
+        target="_blank" rel="noopener noreferrer" style="color: inherit;">public repository</a>, 
+        my personal data takes 30 days to download - I don't listen to Imagine Dragons.
+    </small></p>
+  </header>
+
+  <main>
+    <div id="chart"></div>
+
+    <aside>
+      <h2>Color by</h2>
+      <div id="controls">
+        <button data-mode="artist" class="active">Top artist</button>
+        <button data-mode="intensity">Listening intensity</button>
+        <button data-mode="energy">Energy</button>
+        <button data-mode="valence">Mood (valence)</button>
+      </div>
+      <h2>Legend</h2>
+      <div id="legend"></div>
+      <p class="note" id="hint"></p>
+    </aside>
+  </main>
+
+  <div id="tooltip"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

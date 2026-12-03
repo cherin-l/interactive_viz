@@ -1,0 +1,77 @@
+:root {
+  --bg: #14121f;
+  --text: #f1ece4;
+  --muted: #9a94a8;
+  --accent: #ff7a59;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+header { max-width: 900px; margin: 0 auto 16px; }
+h1 { margin: 0 0 4px; }
+header p { margin: 0; color: var(--muted); }
+
+main {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#chart svg { width: min(90vw, 680px); height: auto; }
+
+aside { width: 240px; }
+h2 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+
+#controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+
+button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-align: left;
+}
+button:hover { border-color: var(--text); }
+button.active { background: var(--accent); border-color: var(--accent); color: #14121f; font-weight: 600; }
+
+#legend .item { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 0.9rem; }
+#legend .swatch { width: 14px; height: 14px; border-radius: 3px; }
+#legend .gradient { height: 12px; border-radius: 3px; margin: 8px 0 4px; }
+#legend .gradient-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); }
+
+.note { color: var(--muted); font-size: 0.8rem; margin-top: 24px; }
+
+#tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+/* hovered slice emphasis */
+.slice { stroke: none; }
+.slice:hover { stroke: #fff; stroke-width: 1.5; }
+
+/* choose one artist */
+#legend .item.clickable { cursor: pointer; padding: 2px 4px; border-radius: 4px; }
+#legend .item.clickable:hover { background: rgba(255, 255, 255, 0.08); }
+#legend .item.selected { background: rgba(255, 255, 255, 0.16); font-weight: 600; }
