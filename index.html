@@ -17,18 +17,23 @@
   </header>
 
   <main>
-    <div id="chart"></div>
+    <div id="chart-col">
+        <div id="chart"></div>
+        <div id="scrubber">
+            <button id="play-btn" type="button" aria-label="Play through time">▶ Play</button>
+            <input id="week-slider" type="range" min="1" max="1" step="1" value="1" aria-label="Number of weeks shown">
+            <span id="week-readout"></span>
+        </div>
+    </div>
 
     <aside>
       <h2>Color by</h2>
       <div id="controls">
         <button data-mode="artist" class="active">Top artist</button>
         <button data-mode="intensity">Listening intensity</button>
-        <button data-mode="energy">Energy</button>
-        <button data-mode="valence">Mood (valence)</button>
       </div>
       <h2>Legend</h2>
-      <div id="legend"></div>
+      <div id="legend"></div> <p id="takeaway"></p>
       <p class="note" id="hint"></p>
     </aside>
   </main>

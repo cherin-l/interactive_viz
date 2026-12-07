@@ -16,8 +16,8 @@ body {
 }
 
 header { max-width: 900px; margin: 0 auto 16px; }
-h1 { margin: 0 0 4px; }
-header p { margin: 0; color: var(--muted); }
+h1 { margin: 0 0 12px; }
+header p { margin: 0 0 10px; color: var(--muted); }
 
 main {
   display: flex;
@@ -27,7 +27,15 @@ main {
   flex-wrap: wrap;
 }
 
-#chart svg { width: min(90vw, 680px); height: auto; }
+#chart-col { width: min(90vw, 680px); }
+#chart svg { width: 100%; height: auto; display: block; }
+
+#scrubber { display: flex; align-items: center; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+#scrubber button { text-align: center; white-space: nowrap; min-width: 88px; }
+#scrubber input[type="range"] { flex: 1; min-width: 120px; accent-color: var(--accent); }
+#week-readout { font-size: 0.8rem; color: var(--muted); min-width: 150px; text-align: right; }
+
+#takeaway { font-weight: 600; font-size: 0.95rem; line-height: 1.4; margin: 20px 0 0; }
 
 aside { width: 240px; }
 h2 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
